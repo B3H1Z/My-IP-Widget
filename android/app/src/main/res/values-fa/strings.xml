@@ -26,7 +26,7 @@
     <string name="notice_channel">سرعت لحظه‌ای و پرچم</string>
     <string name="today_short">امروز</string>
     <string name="show_speed_notice">سرعت لحظه‌ای (عدد کنار ساعت)</string>
-    <string name="show_flag_notice">کشور (حروف FR کنار ساعت، یک آیکون جدا کنار آیکون سرعت، و ردیف جدا در پنل)</string>
+    <string name="show_flag_notice">کشور (حروف کنار ساعت و ردیف جدا در پنل)</string>
     <string name="notice_denied">اجازه‌ی اعلان داده نشده، پس چیزی نشان داده نمی‌شود. در تنظیمات گوشی اجازه بدهید.</string>
     <string name="show_date">نمایش تاریخ امروز</string>
     <string name="about">درباره‌ی من و کد برنامه</string>

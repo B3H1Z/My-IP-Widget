@@ -228,8 +228,11 @@ class SpeedService : Service() {
         if (hasMain()) {
             manager.notify(ID_MAIN, buildMain())
             if (flagOn && !mergeFlag()) {
-                // posted after the main one, every time: the newer one ranks higher, so its icon comes first
-                manager.notify(ID_FLAG, buildFlag())
+                val key = describeCached().let { it.flag + it.title + it.ip + it.detail } + codeCached()
+                if (key != flagShown) {
+                    flagShown = key
+                    manager.notify(ID_FLAG, buildFlag())
+                }
             } else {
                 flagShown = null
                 manager.cancel(ID_FLAG)
@@ -242,11 +245,8 @@ class SpeedService : Service() {
         }
     }
 
-    /**
-     * Two status-bar icons side by side, not one stacked icon: the country code (FR) has its own notification and the speed has
-     * its own. The country code ranks above the speed, so its icon is the one next to the clock and the speed icon follows it.
-     */
-    private fun mergeFlag(): Boolean = false
+    /** One status-bar icon instead of two: the country code (US) and the speed share the app's small icon, and the flag lines join the main notification. */
+    private fun mergeFlag(): Boolean = Prefs.showFlagNotice(this) && codeCached().isNotEmpty()
 
 
     private fun describeCached(): Display = IpLookup.cachedDisplay(this)
@@ -396,7 +396,7 @@ class SpeedService : Service() {
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
             .setOnlyAlertOnce(true)
-            .setWhen(System.currentTimeMillis() - 2)   // ranks by this time; the country code (built after it) is newer, so its icon is first
+            .setWhen(System.currentTimeMillis())   // the newest one of its kind: Android ranks by this time
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setContentIntent(open())
         if (!compact && expanded.isNotEmpty()) {
