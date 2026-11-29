@@ -364,8 +364,24 @@ class IpWidget : AppWidgetProvider() {
             views.setTextViewText(R.id.sim, "SIM: " + Usage.simValue(context, today))
             views.setViewVisibility(R.id.usage_box, if (showUsage) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.cell_rate, if (showRate) View.VISIBLE else View.GONE)
+
+            // the plain layout also shows the 18-carat gold gram (Tehran), with the same arrow as the dollar
+            val showGold = layout == 0 && Prefs.showGold(context)
+            val goldTrend = Rate.goldTrend(context)
+            views.setTextViewText(R.id.lbl_gold, context.getString(R.string.widget_gold_label))
+            views.setTextViewText(R.id.gold, (when (goldTrend) { 1 -> "\u25B2 "; -1 -> "\u25BC "; else -> "" }) + Rate.formatGold(Rate.cachedGold(context)))
+            views.setInt(
+                R.id.cell_gold, "setBackgroundResource",
+                when (goldTrend) { 1 -> R.drawable.rate_bg_red; -1 -> R.drawable.rate_bg_green; else -> R.drawable.rate_bg },
+            )
+            if (goldTrend != 0) {
+                val ink = if (goldTrend == 1) 0xFFB3261E.toInt() else 0xFF1B7A43.toInt()
+                views.setTextColor(R.id.gold, ink)
+                views.setTextColor(R.id.lbl_gold, ink)
+            }
+            views.setViewVisibility(R.id.cell_gold, if (showGold) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.usage_box, if (showUsage) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.extra, if (showRate || showUsage) View.VISIBLE else View.GONE)
+            views.setViewVisibility(R.id.extra, if (showRate || showUsage || showGold) View.VISIBLE else View.GONE)
 
             if (!styled) applyTheme(context, views)
             if (glass) applyGlassTheme(context, views, layout)
@@ -394,7 +410,7 @@ class IpWidget : AppWidgetProvider() {
             val calendarPending = openWith(6, "calendar")
             for (id in intArrayOf(R.id.date, R.id.date2, R.id.info)) views.setOnClickPendingIntent(id, calendarPending)
             val ratePending = openWith(5, "rate")
-            for (id in intArrayOf(R.id.cell_rate, R.id.rate)) views.setOnClickPendingIntent(id, ratePending)
+            for (id in intArrayOf(R.id.cell_rate, R.id.rate, R.id.cell_gold, R.id.gold)) views.setOnClickPendingIntent(id, ratePending)
 
             return views
         }

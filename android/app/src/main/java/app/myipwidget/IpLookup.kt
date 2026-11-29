@@ -155,13 +155,94 @@ object IpLookup {
         }
     }
 
+    private val IRAN_OPERATOR = Regex(
+        "\\b(iran|irancell|rightel|shatel|asiatech|parsonline|pars online|mokhaberat|hamrah)\\b",
+        RegexOption.IGNORE_CASE,
+    )
+
+    private fun lookupIpApiCo(ip: String): IpInfo? {
+        val body = httpGet("https://ipapi.co/$ip/json/") ?: return null
+        return try {
+            val d = JSONObject(body)
+            if (d.has("error")) return null
+            val code = cleanCode(d.optString("country_code"))
+            if (code.isEmpty()) return null
+            IpInfo(ip, clean(d.optString("country_name")), code, clean(d.optString("city")), clean(d.optString("org")))
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun lookupIpInfo(ip: String): IpInfo? {
+        val body = httpGet("https://ipinfo.io/$ip/json") ?: return null
+        return try {
+            val d = JSONObject(body)
+            if (d.has("error") || d.optBoolean("bogon", false)) return null
+            val code = cleanCode(d.optString("country"))
+            if (code.isEmpty()) return null
+            IpInfo(ip, java.util.Locale("", code).getDisplayCountry(java.util.Locale.ENGLISH), code, clean(d.optString("city")), clean(d.optString("org")))
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun lookupGeoJs(ip: String): IpInfo? {
+        val body = httpGet("https://get.geojs.io/v1/ip/geo/$ip.json") ?: return null
+        return try {
+            val d = JSONObject(body)
+            val code = cleanCode(d.optString("country_code"))
+            if (code.isEmpty()) return null
+            IpInfo(ip, clean(d.optString("country")), code, clean(d.optString("city")), clean(d.optString("organization_name")))
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    /**
+     * Location databases are guesses by IP range, and one of them can place an Iranian range abroad. So several are
+     * asked: an Iranian operator in the ISP field of any of them settles it; otherwise the country most of them agree on.
+     */
+    private fun decide(ip: String, opinions: List<IpInfo>): IpInfo? {
+        val usable = opinions.filter { it.code.isNotEmpty() }
+        if (usable.isEmpty()) return opinions.firstOrNull() ?: IpInfo(ip, "", "", "", "")
+        val iranian = usable.firstOrNull { IRAN_OPERATOR.containsMatchIn(it.isp) }
+        if (iranian != null) return if (iranian.code == "IR") iranian else IpInfo(ip, "Iran", "IR", "", iranian.isp)
+        val votes = usable.groupingBy { it.code }.eachCount()
+        val most = votes.values.maxOrNull() ?: 0
+        return usable.first { votes[it.code] == most }   // a tie: the first database asked
+    }
+
+    @Volatile private var decided: Triple<String, Long, IpInfo>? = null
+
     /** Current public IP with location, or null when there is no internet. */
     fun fetch(): IpInfo? {
         val quick = lookupSelf()
-        if (quick != null) return quick
-        // that service is down: ask for the IP and the location separately, from other services
-        val ip = fetchIp() ?: return null
-        return lookup(ip) ?: IpInfo(ip, "", "", "", "")
+        val ip = quick?.ip ?: fetchIp() ?: return null
+        val known = decided
+        if (known != null && known.first == ip && System.currentTimeMillis() - known.second < 6 * 3600_000L) return known.third
+        val opinions = ArrayList<IpInfo>()
+        if (quick != null) opinions.add(quick)
+        // the other databases are asked at the same time (a few seconds at most)
+        val pool = java.util.concurrent.Executors.newFixedThreadPool(3)
+        try {
+            val tasks = listOf(
+                java.util.concurrent.Callable<IpInfo?> { lookupIpApiCo(ip) },
+                java.util.concurrent.Callable<IpInfo?> { lookupIpInfo(ip) },
+                java.util.concurrent.Callable<IpInfo?> { lookupGeoJs(ip) },
+            )
+            for (future in pool.invokeAll(tasks, 6, java.util.concurrent.TimeUnit.SECONDS)) {
+                try {
+                    if (!future.isCancelled) future.get()?.let { opinions.add(it) }
+                } catch (e: Exception) {
+                    // this database did not answer
+                }
+            }
+        } finally {
+            pool.shutdownNow()
+        }
+        val result = decide(ip, opinions)
+        if (result != null && result.code.isNotEmpty()) decided = Triple(ip, System.currentTimeMillis(), result)
+        return result
     }
 
     // -------------------------------------------------------------------- cache

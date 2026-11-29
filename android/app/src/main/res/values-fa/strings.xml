@@ -26,7 +26,7 @@
     <string name="notice_channel">سرعت لحظه‌ای و پرچم</string>
     <string name="today_short">امروز</string>
     <string name="show_speed_notice">سرعت لحظه‌ای (عدد کنار ساعت)</string>
-    <string name="show_flag_notice">کشور (حروف کنار ساعت و ردیف جدا در پنل)</string>
+    <string name="show_flag_notice">کشور (حروف FR کنار ساعت، یک آیکون جدا کنار آیکون سرعت، و ردیف جدا در پنل)</string>
     <string name="notice_denied">اجازه‌ی اعلان داده نشده، پس چیزی نشان داده نمی‌شود. در تنظیمات گوشی اجازه بدهید.</string>
     <string name="show_date">نمایش تاریخ امروز</string>
     <string name="about">درباره‌ی من و کد برنامه</string>
@@ -260,4 +260,15 @@
     <string name="update_button_new">⬆ به‌روزرسانی</string>
     <string name="cal_legend">عدد کوچک سمت چپ: میلادی • سمت راست: قمری (ممکن است یک روز با اعلام رسمی ایران فرق کند)</string>
     <string name="cal_lunar">قمری</string>
+    <string-array name="hijri_shift_names">
+        <item>۲ روز عقب‌تر</item>
+        <item>۱ روز عقب‌تر</item>
+        <item>بدون تعدیل</item>
+        <item>۱ روز جلوتر</item>
+        <item>۲ روز جلوتر</item>
+    </string-array>
+    <string name="show_gold">نمایش قیمت طلا (گرم ۱۸ تهران)</string>
+    <string name="widget_gold_label">طلا ۱۸</string>
+    <string name="hijri_shift_button">تعدیل تاریخ قمری: %1$s</string>
+    <string name="hijri_shift_title">تعدیل تاریخ قمری</string>
 </resources>

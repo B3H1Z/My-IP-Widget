@@ -228,11 +228,8 @@ class SpeedService : Service() {
         if (hasMain()) {
             manager.notify(ID_MAIN, buildMain())
             if (flagOn && !mergeFlag()) {
-                val key = describeCached().let { it.flag + it.title + it.ip + it.detail } + codeCached()
-                if (key != flagShown) {
-                    flagShown = key
-                    manager.notify(ID_FLAG, buildFlag())
-                }
+                // posted after the main one, every time: the newer one ranks higher, so its icon comes first
+                manager.notify(ID_FLAG, buildFlag())
             } else {
                 flagShown = null
                 manager.cancel(ID_FLAG)
@@ -245,8 +242,11 @@ class SpeedService : Service() {
         }
     }
 
-    /** One status-bar icon instead of two: the country code (US) and the speed share the app's small icon, and the flag lines join the main notification. */
-    private fun mergeFlag(): Boolean = Prefs.showFlagNotice(this) && codeCached().isNotEmpty()
+    /**
+     * Two status-bar icons side by side, not one stacked icon: the country code (FR) has its own notification and the speed has
+     * its own. The country code ranks above the speed, so its icon is the one next to the clock and the speed icon follows it.
+     */
+    private fun mergeFlag(): Boolean = false
 
 
     private fun describeCached(): Display = IpLookup.cachedDisplay(this)
@@ -354,7 +354,7 @@ class SpeedService : Service() {
             // the unit never moves: the number is padded on the left with figure spaces (as wide as a digit)
             val total = if (down + up < MIN_SPEED) 0L else (down + up).toLong()
             // KB/s up to one megabyte, then MB/s with one decimal; the number is padded so the unit does not move
-            val number = if (total >= 1024L * 1024L) {
+            val number = if (total >= 1000L * 1024L) {
                 java.util.Locale.US.let { String.format(it, "%.1f", total / 1048576.0) } + " MB/s"
             } else {
                 (total / 1024L).toString() + " KB/s"
@@ -396,7 +396,7 @@ class SpeedService : Service() {
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
             .setOnlyAlertOnce(true)
-            .setWhen(System.currentTimeMillis())   // the newest one of its kind: Android ranks by this time
+            .setWhen(System.currentTimeMillis() - 2)   // ranks by this time; the country code (built after it) is newer, so its icon is first
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setContentIntent(open())
         if (!compact && expanded.isNotEmpty()) {
@@ -441,11 +441,11 @@ class SpeedService : Service() {
      * [MIN_SPEED] it shows 0, so the icon does not flicker with tiny background traffic.
      */
     private fun speedIcon(bytesPerSecond: Double, code: String = ""): Icon {
-        if (bytesPerSecond < MIN_SPEED) return if (code.isEmpty()) blankIcon() else textIcon(code)
+        if (bytesPerSecond < MIN_SPEED && code.isEmpty()) return blankIcon()
         val kb = if (bytesPerSecond < MIN_SPEED) 0.0 else bytesPerSecond / 1024.0
         val number: String
         val unit: String
-        if (kb < 1024.0) {
+        if (kb < 1000.0) {   // shown as MB from 1000 KB on; the MB number below is still bytes / 1024 / 1024
             number = if (kb in 0.1..9.99) "%.1f".format(java.util.Locale.US, kb) else kb.toInt().toString()
             unit = "K"
         } else {
@@ -473,10 +473,13 @@ class SpeedService : Service() {
             paint.textSize = 40f
             while (paint.measureText(label) > size - 2 && paint.textSize > 20f) paint.textSize -= 2f
             canvas.drawText(label, size / 2f, 38f, paint)
-            val speed = number + unit
-            paint.textSize = 54f
-            while (paint.measureText(speed) > size - 2 && paint.textSize > 20f) paint.textSize -= 2f
-            canvas.drawText(speed, size / 2f, 90f, paint)
+            // the country code keeps its place and size; the speed is written under it only while there is some
+            if (bytesPerSecond >= MIN_SPEED) {
+                val speed = number + unit
+                paint.textSize = 54f
+                while (paint.measureText(speed) > size - 2 && paint.textSize > 20f) paint.textSize -= 2f
+                canvas.drawText(speed, size / 2f, 90f, paint)
+            }
         }
         return Icon.createWithBitmap(bitmap)
     }

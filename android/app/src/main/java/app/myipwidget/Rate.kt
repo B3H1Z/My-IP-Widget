@@ -1,6 +1,8 @@
 package app.myipwidget
 
 import android.content.Context
+import android.content.SharedPreferences
+import org.json.JSONObject
 import java.util.Locale
 
 /**
@@ -48,28 +50,94 @@ object Rate {
 
     fun cached(context: Context): String? = prefs(context).getString("digits", null)
 
+    private const val GOLD_LABEL = "گرم 18 تهران"
+    private val TGJU_FEEDS = listOf("https://call1.tgju.org/ajax.json", "https://call3.tgju.org/ajax.json")
+
+    private fun cleanText(html: String): String = latinDigits(
+        html.replace(Regex("<[^>]*>"), " ").replace("&nbsp;", " ").replace(Regex("&[a-zA-Z#0-9]+;"), " "),
+    )
+
+    /** Every value written for [label] ("label: number") in the page, oldest first, as digits. */
+    private fun series(text: String, label: String): List<String> {
+        val words = label.split(" ").joinToString("[\\s\\u200c]+") { Regex.escape(it) }
+        return Regex(words + "\\s*[:：]\\s*([0-9][0-9,]*)").findAll(text)
+            .mapNotNull { m -> m.groupValues[1].filter { it.isDigit() }.takeIf { it.length in 5..11 } }.toList()
+    }
+
+    /** Saves a new value; a value that differs from the saved one makes the saved one the "previous" (the arrow compares with it). */
+    private fun store(p: SharedPreferences, edit: SharedPreferences.Editor, key: String, prevKey: String, digits: String, olderSeed: String?) {
+        val before = p.getString(key, null)
+        edit.putString(key, digits)
+        if (before != null && before != digits) {
+            edit.putString(prevKey, before)
+        } else if (p.getString(prevKey, null) == null && olderSeed != null) {
+            edit.putString(prevKey, olderSeed)   // first read: the page lists older posts, so the arrow shows at once
+        }
+    }
+
+    fun cachedGold(context: Context): String? = prefs(context).getString("gold_digits", null)
+
+    fun formatGold(digits: String?): String {
+        val value = digits?.toLongOrNull() ?: return "…"
+        return "%,d".format(Locale.US, value)
+    }
+
     /** Reads the page again if the saved rate is older than [maxAgeMs]. Call from a background thread. */
     fun refreshIfStale(context: Context, maxAgeMs: Long) {
-        if (!Prefs.showRate(context)) return
+        if (!Prefs.showRate(context) && !Prefs.showGold(context)) return
         val p = prefs(context)
         val age = System.currentTimeMillis() - p.getLong("time", 0L)
         if (p.contains("digits") && age in 0..maxAgeMs) return
-        val body = IpLookup.httpGet(URL, 600_000) ?: return
+        val body = IpLookup.httpGet(URL, 600_000)
+        val gotDollar = body != null && readChannel(p, body)
+        if (!gotDollar) readFallback(p)   // the channel page did not answer: the second source
+    }
+
+    private fun readChannel(p: SharedPreferences, body: String): Boolean {
         val list = history(body)
-        val digits = list.lastOrNull() ?: return
-        val before = p.getString("digits", null)
-        val edit = p.edit().putString("digits", digits).putLong("time", System.currentTimeMillis())
-            .putString("history", list.takeLast(40).joinToString(","))
-        val freshPrices = prices(body)
-        if (!freshPrices.isEmpty()) edit.putString("prices", encodePrices(freshPrices))
-        if (before != null && before != digits) {
-            edit.putString("prev", before)   // the arrow compares with this
-        } else if (p.getString("prev", null) == null) {
-            // first read: the page itself lists the older posts, so the arrow can show at once
-            val earlier = list.dropLast(1).lastOrNull { it != digits }
-            if (earlier != null) edit.putString("prev", earlier)
+        val gold = series(cleanText(body), GOLD_LABEL)
+        val digits = list.lastOrNull()
+        if (digits == null && gold.isEmpty()) return false
+        val edit = p.edit().putLong("time", System.currentTimeMillis())
+        if (digits != null) {
+            edit.putString("history", list.takeLast(40).joinToString(","))
+            store(p, edit, "digits", "prev", digits, list.dropLast(1).lastOrNull { it != digits })
         }
+        if (gold.isNotEmpty()) {
+            val g = gold.last()
+            store(p, edit, "gold_digits", "gold_prev", g, gold.dropLast(1).lastOrNull { it != g })
+        }
+        val fresh = prices(body)
+        if (!fresh.isEmpty()) edit.putString("prices", encodePrices(fresh))
         edit.apply()
+        return digits != null
+    }
+
+    /** The dollar and the 18-carat gram (Toman) from the JSON feed of tgju.org (prices there are in Rial). */
+    fun parseTgju(json: String): Pair<String?, String?> {
+        return try {
+            val current = JSONObject(json).getJSONObject("current")
+            fun toman(key: String): String? {
+                val rial = current.optJSONObject(key)?.optString("p")?.filter { it.isDigit() }?.toLongOrNull() ?: return null
+                return (rial / 10).toString().takeIf { it.length in 4..11 }
+            }
+            Pair(toman("price_dollar_rl"), toman("geram18"))
+        } catch (e: Exception) {
+            Pair(null, null)
+        }
+    }
+
+    private fun readFallback(p: SharedPreferences) {
+        for (url in TGJU_FEEDS) {
+            val body = IpLookup.httpGet(url, 3_000_000) ?: continue
+            val (dollar, gold) = parseTgju(body)
+            if (dollar == null && gold == null) continue
+            val edit = p.edit().putLong("time", System.currentTimeMillis())
+            if (dollar != null) store(p, edit, "digits", "prev", dollar, null)
+            if (gold != null) store(p, edit, "gold_digits", "gold_prev", gold, null)
+            edit.apply()
+            return
+        }
     }
 
     private val PRICE_SPEC = listOf(
@@ -137,6 +205,14 @@ object Rate {
 
     fun saveHistory(context: Context, list: List<String>) {
         prefs(context).edit().putString("history", list.takeLast(40).joinToString(",")).apply()
+    }
+
+    /** 1 when the last change of the gold price was a rise, -1 a fall, 0 when none is known. */
+    fun goldTrend(context: Context): Int {
+        val p = prefs(context)
+        val now = p.getString("gold_digits", null)?.toLongOrNull() ?: return 0
+        val before = p.getString("gold_prev", null)?.toLongOrNull() ?: return 0
+        return now.compareTo(before).coerceIn(-1, 1)
     }
 
     /** How many percent the last change was (positive: a rise), or null when no change is known. */

@@ -35,7 +35,7 @@ object Occasions {
         val (_, pm, pd) = PersianDate.fromGregorian(gy, gm, gd)
         FIXED[pm to pd]?.let { return Occasion(it, true) }
         try {
-            val h = HijrahDate.from(LocalDate.of(gy, gm, gd))
+            val h = HijrahDate.from(LocalDate.of(gy, gm, gd).plusDays(PersianDate.hijriShift.toLong()))
             val hm = h.get(ChronoField.MONTH_OF_YEAR)
             val hd = h.get(ChronoField.DAY_OF_MONTH)
             HIJRI[hm to hd]?.let { return Occasion(it, true) }

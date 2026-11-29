@@ -37,6 +37,9 @@ object PersianDate {
 
     fun monthName(month: Int): String = MONTHS[month - 1]
 
+    /** Days added to the lunar date (the setting; loaded when the app starts). */
+    @Volatile var hijriShift: Int = 0
+
     private val HIJRI_MONTHS = arrayOf(
         "محرم", "صفر", "ربیع‌الاول", "ربیع‌الثانی", "جمادی‌الاول", "جمادی‌الثانی",
         "رجب", "شعبان", "رمضان", "شوال", "ذی‌القعده", "ذی‌الحجه",
@@ -47,7 +50,7 @@ object PersianDate {
     /** (year, month, day) of the Islamic calendar (Umm al-Qura), or null if the phone has none. */
     fun hijri(cal: Calendar): Triple<Int, Int, Int>? = try {
         val h = java.time.chrono.HijrahDate.from(
-            java.time.LocalDate.of(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH)),
+            java.time.LocalDate.of(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH)).plusDays(hijriShift.toLong()),
         )
         Triple(
             h.get(java.time.temporal.ChronoField.YEAR_OF_ERA),

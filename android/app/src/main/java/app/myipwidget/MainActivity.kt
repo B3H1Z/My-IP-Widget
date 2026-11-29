@@ -94,6 +94,13 @@ class MainActivity : Activity() {
             Prefs.setShowUsage(this, checked)
             updateExtras()
         }
+        findViewById<CheckBox>(R.id.check_gold).apply {
+            isChecked = Prefs.showGold(this@MainActivity)
+            setOnCheckedChangeListener { _, checked ->
+                Prefs.setShowGold(this@MainActivity, checked)
+                updateExtras(0L)
+            }
+        }
         findViewById<CheckBox>(R.id.check_rate).apply {
             isChecked = Prefs.showRate(this@MainActivity)
             setOnCheckedChangeListener { _, checked ->
@@ -169,6 +176,10 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.choose_theme).apply {
             text = getString(R.string.theme_button, themeName(Prefs.theme(this@MainActivity)))
             setOnClickListener { askTheme(this) }
+        }
+        findViewById<Button>(R.id.hijri_shift).apply {
+            text = getString(R.string.hijri_shift_button, hijriShiftName(Prefs.hijriShift(this@MainActivity)))
+            setOnClickListener { askHijriShift(this) }
         }
         findViewById<Button>(R.id.choose_layout).apply {
             text = getString(R.string.layout_button, layoutName(Prefs.layout(this@MainActivity)))
@@ -484,6 +495,24 @@ class MainActivity : Activity() {
     }
 
     private fun themeName(index: Int): String = resources.getStringArray(R.array.theme_names)[index]
+
+    private fun hijriShiftName(shift: Int): String = resources.getStringArray(R.array.hijri_shift_names)[shift + 2]
+
+    /** The lunar date can be moved a day or two to match the official Iranian announcement. */
+    private fun askHijriShift(button: Button) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.hijri_shift_title)
+            .setSingleChoiceItems(resources.getStringArray(R.array.hijri_shift_names), Prefs.hijriShift(this) + 2) { dialog, which ->
+                val shift = which - 2
+                Prefs.setHijriShift(this, shift)
+                PersianDate.hijriShift = shift
+                button.text = getString(R.string.hijri_shift_button, hijriShiftName(shift))
+                IpWidget.redrawFromCache(applicationContext)
+                dialog.dismiss()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
 
     /** A list of looks for the widget background; the widget changes at once. */
     private fun askTheme(button: Button) {
@@ -1237,6 +1266,8 @@ class MainActivity : Activity() {
     /** The newer version found by the last check (and the version of this app), if there is one. */
     private var pendingUpdate: Pair<Latest, String>? = null
     private var updateButtonColors: android.content.res.ColorStateList? = null
+    private var updateButtonTint: android.content.res.ColorStateList? = null
+    private var updateButtonRemembered = false
 
     /** The line under the update button on the first page. [accent]: a new version (orange), else grey. */
     private fun setUpdateNote(text: String, accent: Boolean) {
@@ -1251,14 +1282,18 @@ class MainActivity : Activity() {
     /** The update button of the first page turns orange while a new version waits. */
     private fun markUpdateButton(on: Boolean) {
         val button = findViewById<Button>(R.id.check_update_home)
-        if (updateButtonColors == null) updateButtonColors = button.textColors
+        if (!updateButtonRemembered) {   // the look the theme gave the button: without its tint it would be plain white
+            updateButtonColors = button.textColors
+            updateButtonTint = button.backgroundTintList
+            updateButtonRemembered = true
+        }
         if (on) {
             button.text = getString(R.string.update_button_new)
             button.backgroundTintList = android.content.res.ColorStateList.valueOf(0xFFF08A1C.toInt())
             button.setTextColor(0xFFFFFFFF.toInt())
         } else {
             button.text = getString(R.string.update_check)
-            button.backgroundTintList = null
+            button.backgroundTintList = updateButtonTint
             updateButtonColors?.let { button.setTextColor(it) }
         }
     }

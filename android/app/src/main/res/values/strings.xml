@@ -262,4 +262,15 @@
     <string name="update_button_new">⬆ Update</string>
     <string name="cal_legend">Small number on the left: Gregorian • on the right: lunar (may differ by a day from the official Iranian announcement)</string>
     <string name="cal_lunar">lunar</string>
+    <string-array name="hijri_shift_names">
+        <item>2 days back</item>
+        <item>1 day back</item>
+        <item>No change</item>
+        <item>1 day forward</item>
+        <item>2 days forward</item>
+    </string-array>
+    <string name="show_gold">Show the gold price (18k gram, Tehran)</string>
+    <string name="widget_gold_label">Gold 18</string>
+    <string name="hijri_shift_button">Lunar date shift: %1$s</string>
+    <string name="hijri_shift_title">Lunar date shift</string>
 </resources>

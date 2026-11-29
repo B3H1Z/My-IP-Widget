@@ -25,6 +25,19 @@ object Prefs {
         prefs(context).edit().putBoolean("show_rate", value).apply()
     }
 
+    fun showGold(context: Context) = prefs(context).getBoolean("show_gold", true)
+
+    fun setShowGold(context: Context, value: Boolean) {
+        prefs(context).edit().putBoolean("show_gold", value).apply()
+    }
+
+    /** Days added to the lunar date (-2..2): the Iranian calendar is often a day behind the Saudi one the phone uses. */
+    fun hijriShift(context: Context): Int = prefs(context).getInt("hijri_shift", 0).coerceIn(-2, 2)
+
+    fun setHijriShift(context: Context, value: Int) {
+        prefs(context).edit().putInt("hijri_shift", value.coerceIn(-2, 2)).apply()
+    }
+
     fun showDate(context: Context) = prefs(context).getBoolean("show_date", true)
 
     fun setShowDate(context: Context, value: Boolean) {
