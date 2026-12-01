@@ -272,11 +272,10 @@
     <string name="hijri_shift_button">تعدیل تاریخ قمری: %1$s</string>
     <string name="hijri_shift_title">تعدیل تاریخ قمری</string>
     <string-array name="icon_style_names">
-        <item>حالت فعلی: کد کشور بالا، سرعت پایین</item>
-        <item>کشور فقط وقتی ایران نیست</item>
+        <item>کد کشور بالا، سرعت پایین</item>
+        <item>کشور فقط وقتی ایران نیست (پیش‌فرض)</item>
         <item>سرعت درشت‌تر (بدون حرف K)</item>
-        <item>کد کشور داخل کادر</item>
-        <item>چیپ اندروید ۱۶ (متن کنار ساعت؛ فقط اندروید ۱۶ به بالا)</item>
+        <item>متناوب: کد کشور و سرعت هر ۳ ثانیه عوض می‌شوند</item>
     </string-array>
     <string name="icon_style_button">نوع نمایش آیکون کنار ساعت: %1$s</string>
     <string name="icon_style_title">نوع نمایش آیکون کنار ساعت</string>

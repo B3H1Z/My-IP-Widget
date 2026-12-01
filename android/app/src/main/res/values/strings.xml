@@ -274,11 +274,10 @@
     <string name="hijri_shift_button">Lunar date shift: %1$s</string>
     <string name="hijri_shift_title">Lunar date shift</string>
     <string-array name="icon_style_names">
-        <item>Current: country code above, speed below</item>
-        <item>Country only when not in Iran</item>
+        <item>Country code above, speed below</item>
+        <item>Country only when not in Iran (default)</item>
         <item>Bigger speed (no K letter)</item>
-        <item>Country code in a frame</item>
-        <item>Android 16 chip (text beside the clock; Android 16 and up only)</item>
+        <item>Alternating: the code and the speed swap every 3 seconds</item>
     </string-array>
     <string name="icon_style_button">Icon beside the clock: %1$s</string>
     <string name="icon_style_title">Icon beside the clock</string>

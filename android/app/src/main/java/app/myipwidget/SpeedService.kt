@@ -361,7 +361,7 @@ class SpeedService : Service() {
             }
             // the speed is written only while something is sent or received; at zero the title row stays, blank
             // (a figure space keeps its height), so nothing moves when the download starts or stops
-            title = if (down + up < MIN_SPEED) (if (Prefs.iconStyle(this) == STYLE_CHIP) chipText(down + up) else "\u2007")
+            title = if (down + up < MIN_SPEED) "\u2007"
             else "\u2193\u2191 " + number.substringBefore(' ').padStart(5, '\u2007') + " " + number.substringAfter(' ')
             bigTitle = title
             collapsedParts = shorts
@@ -418,7 +418,6 @@ class SpeedService : Service() {
             }
             builder.setStyle(Notification.BigTextStyle().setBigContentTitle(bigTitle).bigText(styled))
         }
-        if (Prefs.iconStyle(this) == STYLE_CHIP && Build.VERSION.SDK_INT >= 36) promote(builder, chipText(down + up))
         return builder.build()
     }
 
@@ -449,11 +448,15 @@ class SpeedService : Service() {
      * Download plus upload as one big number with a small unit under it (K or M). Below
      * [MIN_SPEED] it shows 0, so the icon does not flicker with tiny background traffic.
      */
-    private fun speedIcon(bytesPerSecond: Double, code: String = "", style: Int = STYLE_STACKED): Icon {
+    private fun speedIcon(bytesPerSecond: Double, code: String = "", style: Int = STYLE_ABROAD): Icon {
+        val moving = bytesPerSecond >= MIN_SPEED
         // style 1: at home (Iran, or offline) the code is left out, so the speed alone gets the whole icon
         val shown = if (style == STYLE_ABROAD && code.uppercase().let { it == "IR" || it == "--" }) "" else code
-        if (bytesPerSecond < MIN_SPEED && shown.isEmpty()) return blankIcon()
-        val kb = if (bytesPerSecond < MIN_SPEED) 0.0 else bytesPerSecond / 1024.0
+        // style 3: the whole icon is the country code for three seconds, then the speed for three seconds (only the code while idle)
+        val alternate = style == STYLE_ALTERNATE && shown.isNotEmpty() && shown != "--"
+        val codeTurn = alternate && (!moving || (System.currentTimeMillis() / 3000L) % 2L == 0L)
+        if (!moving && shown.isEmpty()) return blankIcon()
+        val kb = if (moving) bytesPerSecond / 1024.0 else 0.0
         val number: String
         val unit: String
         if (kb < 1000.0) {   // shown as MB from 1000 KB on; the MB number below is still bytes / 1024 / 1024
@@ -473,7 +476,12 @@ class SpeedService : Service() {
             textAlign = Paint.Align.CENTER
             textSize = 78f
         }
-        if (shown.isEmpty()) {
+        if (codeTurn) {
+            val label = shown.uppercase().take(3)
+            while (paint.measureText(label) > size - 2 && paint.textSize > 24f) paint.textSize -= 2f
+            canvas.drawText(label, size / 2f, size / 2f - (paint.descent() + paint.ascent()) / 2f, paint)
+        } else if (shown.isEmpty() || alternate) {
+            // the speed alone, as big as the icon allows
             while (paint.measureText(number) > size - 2 && paint.textSize > 24f) paint.textSize -= 2f
             if (unit.isEmpty()) {
                 canvas.drawText(number, size / 2f, size / 2f - (paint.descent() + paint.ascent()) / 2f, paint)
@@ -486,19 +494,11 @@ class SpeedService : Service() {
             // two lines: the country code above, the speed (number and unit) below
             val label = shown.uppercase().take(3)
             val big = style == STYLE_BIG
-            val boxed = style == STYLE_BOXED
-            paint.textSize = if (big) 34f else if (boxed) 32f else 40f
-            val room = if (boxed) size - 22 else size - 2
-            while (paint.measureText(label) > room && paint.textSize > 18f) paint.textSize -= 2f
-            if (boxed) {   // the code sits in a small frame, like a label
-                val stroke = Paint(paint).apply { this.style = Paint.Style.STROKE; strokeWidth = 4f }
-                canvas.drawRoundRect(android.graphics.RectF(5f, 3f, size - 5f, 45f), 9f, 9f, stroke)
-                canvas.drawText(label, size / 2f, 36f, paint)
-            } else {
-                canvas.drawText(label, size / 2f, if (big) 33f else 38f, paint)
-            }
+            paint.textSize = if (big) 34f else 40f
+            while (paint.measureText(label) > size - 2 && paint.textSize > 18f) paint.textSize -= 2f
+            canvas.drawText(label, size / 2f, if (big) 33f else 38f, paint)
             // the code keeps its place and size; the speed is written under it only while there is some
-            if (bytesPerSecond >= MIN_SPEED) {
+            if (moving) {
                 val speed = number + unit
                 paint.textSize = if (big) 68f else 54f
                 while (paint.measureText(speed) > size - 2 && paint.textSize > 20f) paint.textSize -= 2f
@@ -506,30 +506,6 @@ class SpeedService : Service() {
             }
         }
         return Icon.createWithBitmap(bitmap)
-    }
-
-    /** The speed as short text ("320K", "2.9M"), for the chip of Android 16. */
-    private fun speedShort(bytesPerSecond: Double): String {
-        val kb = bytesPerSecond / 1024.0
-        return if (kb < 1000.0) (if (kb in 0.1..9.99) "%.1f".format(java.util.Locale.US, kb) else kb.toInt().toString()) + "K"
-        else (kb / 1024.0).let { if (it < 10) "%.1f".format(java.util.Locale.US, it) else it.toInt().toString() } + "M"
-    }
-
-    /** The text of the Android 16 chip: the country code and the speed, at most 7 characters. */
-    private fun chipText(bytesPerSecond: Double): String {
-        val code = codeCached().uppercase().take(3).let { if (it == "--") "" else it }
-        val speed = if (bytesPerSecond >= MIN_SPEED) speedShort(bytesPerSecond) else ""
-        return (code + (if (code.isNotEmpty() && speed.isNotEmpty()) " " else "") + speed).ifEmpty { "\u2007" }.take(7)
-    }
-
-    /** Android 16 only: asks for the text chip next to the clock ("FR 2.9M"). Any other system just ignores this. */
-    private fun promote(builder: Notification.Builder, text: String) {
-        try {
-            builder.javaClass.getMethod("setShortCriticalText", CharSequence::class.java).invoke(builder, text)
-            builder.javaClass.getMethod("setRequestPromotedOngoing", java.lang.Boolean.TYPE).invoke(builder, true)
-        } catch (e: Exception) {
-            // no chip on this system: the normal icon is used
-        }
     }
 
     /** White text on a transparent square: the system tints it to match the status bar. */
@@ -562,8 +538,7 @@ class SpeedService : Service() {
         private const val STYLE_STACKED = 0
         private const val STYLE_ABROAD = 1
         private const val STYLE_BIG = 2
-        private const val STYLE_BOXED = 3
-        private const val STYLE_CHIP = 4
+        private const val STYLE_ALTERNATE = 3
         private const val ID_FLAG = 42
 
         /** Starts or stops the service to match the choices made in the app. */
