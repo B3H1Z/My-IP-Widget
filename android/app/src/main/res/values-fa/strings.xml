@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mostafa MultiWidget</string>
+    <string name="widget_description">نمایش آی‌پی و کشور شما</string>
+    <string name="checking">در حال بررسی...</string>
+    <string name="no_internet">اینترنت وصل نیست</string>
+    <string name="unknown_location">مکان نامشخص</string>
+    <string name="refresh">به‌روزرسانی</string>
+    <string name="copied">آی‌پی کپی شد</string>
+    <string name="hint">برای کپی کردن، روی آی‌پی بزنید.\nبرای افزودن ویجت: روی یک جای خالی صفحه‌ی اصلی گوشی نگه دارید، «ویجت‌ها» و بعد «ویجت آی‌پی» را انتخاب کنید.\nبا زدن روی ویجت، به‌روز می‌شود.</string>
+    <string name="widget_settings">تنظیمات ویجت</string>
+    <string name="show_weather">نمایش دمای هوا</string>
+    <string name="show_usage">نمایش حجم مصرف امروز</string>
+    <string name="choose_city">انتخاب شهر</string>
+    <string name="no_city">شهری انتخاب نشده</string>
+    <string name="city_hint">نام شهر (فارسی یا انگلیسی)</string>
+    <string name="search">جستجو</string>
+    <string name="remove_city">برگشت به کرج</string>
+    <string name="searching">در حال جستجو...</string>
+    <string name="no_city_found">شهری پیدا نشد. املای دیگری را امتحان کنید.</string>
+    <string name="search_failed">جستجو انجام نشد. اتصال اینترنت را بررسی کنید.</string>
+    <string name="pick_city">شهر خود را انتخاب کنید</string>
+    <string name="grant_usage">اجازه‌ی دسترسی به آمار مصرف (برای نمایش حجم)</string>
+    <string name="usage_today">امروز: %1$s</string>
+    <string name="usage_no_access">برای نمایش حجم مصرف، دکمه‌ی پایین را بزنید و به برنامه اجازه بدهید.</string>
+    <string name="notice_channel">سرعت لحظه‌ای و پرچم</string>
+    <string name="today_short">امروز</string>
+    <string name="show_speed_notice">سرعت لحظه‌ای (عدد کنار ساعت)</string>
+    <string name="show_flag_notice">کشور (حروف کنار ساعت و ردیف جدا در پنل)</string>
+    <string name="notice_denied">اجازه‌ی اعلان داده نشده، پس چیزی نشان داده نمی‌شود. در تنظیمات گوشی اجازه بدهید.</string>
+    <string name="show_date">نمایش تاریخ امروز</string>
+    <string name="about">درباره‌ی من و کد برنامه</string>
+    <string name="source_code">کد برنامه</string>
+    <string name="about_text">Mostafa MultiWidget %1$s\n\nساخته‌شده توسط مصطفی ماندگاری.\nکد برنامه:\n%2$s</string>
+    <string name="section_widget">ویجت صفحه‌ی اصلی</string>
+    <string name="section_notice">نوار اعلان (کنار ساعت)</string>
+    <string name="section_about">درباره</string>
+    <string name="add_widget">افزودن ویجت به صفحه‌ی اصلی</string>
+    <string name="widget_help">یک بار بزنید و پرسشی را که گوشی نشان می‌دهد تأیید کنید. با نگه داشتن روی ویجت می‌توانید اندازه‌اش را عوض کنید.</string>
+    <string name="pin_unsupported">این گوشی از اینجا نمی‌تواند اضافه کند. روی صفحه‌ی اصلی نگه دارید، «ویجت‌ها» و بعد «Mostafa MultiWidget» را انتخاب کنید.</string>
+    <string name="notice_help">سرعت لحظه‌ای (و حروف کشور) را به‌صورت آیکون کوچک کنار ساعت نشان می‌دهد. گوشی همیشه یک ردیف هم برای آن در پنل بالا نگه می‌دارد؛ با دکمه‌ی آخر می‌توانید آن را بی‌صدا یا کوچک کنید.</string>
+    <string name="compact_notice">فشرده: ردیف پنل بالا تا جای ممکن کوتاه باشد</string>
+    <string name="notice_settings">تنظیمات گوشی برای این اعلان</string>
+    <string name="label_wifi">وای‌فای</string>
+    <string name="label_sim">سیم‌کارت</string>
+    <string name="show_rate">نمایش نرخ دلار</string>
+    <string name="rate_line">دلار: %1$s</string>
+    <string name="battery_title">برای به‌روز ماندن</string>
+    <string name="battery_message">برای اینکه پرچم هم‌زمان با عوض شدن اینترنت یا فیلترشکن عوض شود، گوشی نباید برنامه را به خواب ببرد. در صفحه‌ی بعد گزینه‌ی «اجازه دادن» را بزنید.</string>
+    <string name="battery_allow">ادامه</string>
+    <string name="battery_later">فعلاً نه</string>
+    <string name="battery_button">اجازه‌ی اجرا بدون محدودیت باتری</string>
+    <string name="widget_rate_label">نرخ دلار</string>
+    <string name="widget_azan_prefix">تا اذان %1$s</string>
+    <string name="azan_fajr">صبح</string>
+    <string name="azan_dhuhr">ظهر</string>
+    <string name="azan_maghrib">مغرب</string>
+    <string name="notice_azan">اذان %1$s %2$s (%3$s مانده)</string>
+    <string name="show_aqi">نمایش شاخص آلودگی هوا (AQI)</string>
+    <string name="show_prayer">نمایش مانده تا اذان بعدی (وقت شیعه، با شهر انتخاب‌شده)</string>
+    <string name="show_notice_temp">دمای هوا</string>
+    <string name="show_notice_rate">نرخ دلار</string>
+    <string name="show_notice_usage">حجم مصرف امروز</string>
+    <string name="show_notice_prayer">مانده تا اذان بعدی</string>
+    <string name="section_show">چه چیزهایی نشان داده شود</string>
+    <string name="section_city">شهر</string>
+    <string name="city_help">برای دمای هوا، آلودگی هوا و وقت اذان استفاده می‌شود.</string>
+    <string name="section_notice_content">متن اعلان شامل چه چیزی باشد</string>
+    <string name="section_permissions">دسترسی‌ها</string>
+    <string name="no_city_for_azan">برای دیدن وقت اذان، یک شهر انتخاب کنید.</string>
+    <string name="widget_azan_full">🕌 مانده تا اذان %1$s</string>
+    <string name="layout_title">طرح ویجت</string>
+    <string name="layout_button">طرح ویجت: %1$s</string>
+    <string-array name="layout_names">
+        <item>طرح اصلی</item>
+        <item>طرح اول</item>
+        <item>طرح دوم</item>
+        <item>طرح سوم</item>
+        <item>طرح چهارم</item>
+    </string-array>
+    <string name="theme_title">پس‌زمینه‌ی ویجت</string>
+    <string name="theme_button">پس‌زمینه: %1$s</string>
+    <string-array name="theme_names">
+        <item>خودکار (مطابق گوشی)</item>
+        <item>تیره</item>
+        <item>روشن</item>
+        <item>شیشه‌ای</item>
+        <item>آبی شب</item>
+        <item>سبز جنگلی</item>
+    </string-array>
+    <string name="azan_word">اذان</string>
+    <string name="azan_left">مانده</string>
+    <string name="notice_enabled">نمایش در نوار اعلان گوشی</string>
+    <string name="section_beep">بیپ ساعتی</string>
+    <string name="beep_help">تا ۵ ساعت تعیین کن. در روزهایی که تیک می‌زنی، همان ساعت گوشی بیپ می‌زند.</string>
+    <string name="beep_slot">بیپ %1$d</string>
+    <string name="notice_toggle_open">انتخاب اجزای نمایشی ▴</string>
+    <string name="notice_toggle_closed">انتخاب اجزای نمایشی ▾</string>
+    <string name="language_title">زبان</string>
+    <string name="language_button">زبان: %1$s</string>
+    <string-array name="day_short">
+        <item>ش</item>
+        <item>ی</item>
+        <item>د</item>
+        <item>س</item>
+        <item>چ</item>
+        <item>پ</item>
+        <item>ج</item>
+    </string-array>
+    <string name="beep_sound_title">صدای بیپ</string>
+    <string name="beep_sound_button">صدا: %1$s</string>
+    <string-array name="beep_sound_names">
+        <item>بلور</item>
+        <item>قطره‌ی باران</item>
+        <item>زنگ آهسته</item>
+        <item>ناقوس نرم</item>
+        <item>چشمک</item>
+        <item>دو نت لطیف</item>
+        <item>جعبه‌موسیقی</item>
+        <item>شبنم</item>
+        <item>پر</item>
+        <item>جرقه</item>
+        <item>ضربه‌ی چنگ</item>
+        <item>نسیم</item>
+        <item>مروارید</item>
+        <item>نیلوفر</item>
+        <item>سپیده</item>
+        <item>نسیم ملایم</item>
+        <item>حباب</item>
+        <item>ابریشم</item>
+        <item>مهتاب</item>
+        <item>دانه‌برف</item>
+    </string-array>
+    <string name="use_gps">موقعیت فعلی (GPS)</string>
+    <string name="gps_waiting">در حال پیدا کردن موقعیت شما…</string>
+    <string name="gps_off">اول موقعیت‌یاب (GPS) گوشی را روشن کنید.</string>
+    <string name="gps_failed">موقعیت پیدا نشد. بیرون از ساختمان امتحان کنید یا با نام شهر جستجو کنید.</string>
+    <string name="gps_denied">بدون اجازه‌ی موقعیت، شهر از روی GPS پیدا نمی‌شود.</string>
+    <string name="my_location">موقعیت من</string>
+    <string name="beep_enabled">بیپ روشن باشد</string>
+    <string name="section_azan_sound">صدای اذان</string>
+    <string name="azan_sound_help">سر وقت اذان، یک «الله اکبر» کوتاه پخش می‌شود. وعده‌هایی را که می‌خواهی تیک بزن.</string>
+    <string name="section_chart">مصرف ۷ روز اخیر</string>
+    <string name="chart_legend">Wi-Fi آبی، SIM صورتی - جمع هفته %1$s</string>
+    <string name="settings_title">تنظیمات</string>
+    <string name="beep_times_open">ساعت‌های بیپ ▴</string>
+    <string name="beep_times_closed">ساعت‌های بیپ ▾</string>
+    <string name="sound_from_phone">انتخاب از گوشی…</string>
+    <string name="sound_custom">از گوشی: %1$s</string>
+    <string name="clock_title">نمایش در ویجت</string>
+    <string name="clock_button">خط آی‌پی: %1$s</string>
+    <string name="clock_ip">آی‌پی و پرچم</string>
+    <string name="clock_clock">ساعت</string>
+    <string name="city_first_title">شهر شما کجاست؟</string>
+    <string name="city_first_message">دما، آلودگی هوا و وقت اذان از روی شهر شما می‌آید. فعلاً کرج است؛ همین‌جا یا بعداً از تنظیمات می‌توانید شهر دیگری انتخاب کنید.</string>
+    <string name="city_first_keep">همان کرج بماند</string>
+    <string name="show_notice_date">تاریخ امروز</string>
+    <string name="launcher_name" translatable="false">MultiWidget</string>
+    <string name="update_check">بررسی به‌روزرسانی</string>
+    <string name="update_checking">در حال بررسی…</string>
+    <string name="update_failed">بررسی نشد. اینترنت را بررسی کنید (اگر گیت‌هاب بسته است، فیلترشکن را روشن کنید).</string>
+    <string name="update_title">نسخه‌ی تازه آمده</string>
+    <string name="update_found">نسخه‌ی %1$s آمده است (نسخه‌ی شما %2$s).</string>
+    <string name="update_open">باز کردن صفحه‌ی دانلود</string>
+    <string name="update_later">بعداً</string>
+    <string name="update_none">نسخه‌ی شما آخرین نسخه است (%1$s).</string>
+    <string name="first_usage_title">دسترسی به آمار مصرف اینترنت</string>
+    <string name="first_usage_message">برای نشان دادن حجم مصرف اینترنت، گوشی باید اجازه بدهد. در صفحه‌ی بعد روی Mostafa MultiWidget بزنید و کلید را روشن کنید، بعد برگردید.</string>
+    <string name="first_usage_allow">اجازه دادن</string>
+    <string name="charge_on">⚡ در حال شارژ (%1$s) · باتری %2$d%%</string>
+    <string name="charge_power">توان شارژ: %1$s وات</string>
+    <string name="charge_current">جریان: %1$d میلی‌آمپر</string>
+    <string name="charge_unknown">گوشی جریان شارژ را نشان نمی‌دهد</string>
+    <string name="charge_voltage">ولتاژ: %1$s ولت</string>
+    <string name="charge_left">مانده تا پر شدن: %1$d ساعت و %2$d دقیقه</string>
+    <string name="charge_left_min">مانده تا پر شدن: %1$d دقیقه</string>
+    <string name="charge_left_hours">مانده تا پر شدن: %1$d ساعت</string>
+    <string name="charge_full">🔋 کاملاً شارژ شده · %1$d%%</string>
+    <string name="charge_off">🔋 به شارژر وصل نیست · باتری %1$d%%</string>
+    <string name="charge_temp">دمای باتری: %1$s درجه</string>
+    <string name="charge_cable">شارژر</string>
+    <string name="charge_usb">USB</string>
+    <string name="charge_wireless">بی‌سیم</string>
+    <string name="clock_opt_ip">نمایش پرچم و آی‌پی</string>
+    <string name="clock_opt_clock">نمایش ساعت به‌جای آی‌پی</string>
+    <string name="update_changes">تغییرات این نسخه:</string>
+    <string name="update_install">دانلود و نصب</string>
+    <string name="update_downloading">در حال دانلود… %1$d%%</string>
+    <string name="update_allow_install">در صفحه‌ی بعد به این برنامه اجازه‌ی نصب برنامه‌ها را بدهید، بعد دوباره دکمه‌ی به‌روزرسانی را بزنید.</string>
+    <string name="update_download_failed">دانلود تمام نشد. اینترنت را بررسی کنید (اگر گیت‌هاب بسته است، فیلترشکن را روشن کنید).</string>
+    <string name="update_install_failed">نصب انجام نشد. اگر نسخه‌ی قبلی با امضای دیگری نصب شده، ابتدا پشتیبان بگیرید و برنامه را پاک کنید، بعد دوباره نصب کنید.</string>
+    <string name="update_banner">نسخه‌ی تازه‌ی %1$s آمده است. برای دیدن بزنید.</string>
+    <string name="city_default_tehran">شهر پیش‌فرض تهران است. از تنظیمات می‌توانید شهر خودتان را انتخاب کنید.</string>
+    <string name="alert_channel">هشدارها</string>
+    <string name="alert_charge_title">باتری کامل شد</string>
+    <string name="alert_charge_text">باتری کامل شد. شارژر را بکشید.</string>
+    <string name="alert_rain_title">باران در راه است</string>
+    <string name="alert_rain_text">تا حدود %1$d ساعت دیگر باران می‌بارد.</string>
+    <string name="alert_snow_title">برف در راه است</string>
+    <string name="alert_snow_text">تا حدود %1$d ساعت دیگر برف می‌بارد.</string>
+    <string name="section_alerts">هشدارها</string>
+    <string name="charge_alert_check">هشدار کامل‌شدن باتری (نوشته و صوتی)</string>
+    <string name="rain_alert_check">هشدار باران یا برف در ساعت‌های آینده</string>
+    <string name="alerts_help">هشدارها به زبان برنامه نوشته و خوانده می‌شوند. وقتی اعلان سرعت روشن باشد کار می‌کنند.</string>
+    <string name="section_top_apps">پرمصرف‌ترین برنامه‌ها امروز</string>
+    <string name="top_apps_system">سیستم</string>
+    <string name="top_apps_none">اطلاعاتی نیست. دسترسی مصرف را در تنظیمات بدهید.</string>
+    <string name="section_tools">ابزارها</string>
+    <string name="azan_test">آزمایش صدای اذان</string>
+    <string name="azan_test_failed">صدا پخش نشد.</string>
+    <string name="backup_save">ذخیره‌ی پشتیبان تنظیمات</string>
+    <string name="backup_load">برگرداندن تنظیمات از پشتیبان</string>
+    <string name="backup_saved">پشتیبان ذخیره شد.</string>
+    <string name="backup_loaded">تنظیمات برگردانده شد.</string>
+    <string name="backup_bad">این فایل پشتیبان نیست.</string>
+    <string name="azan_volume">بلندی صدای «الله اکبر»</string>
+    <string name="section_backup">پشتیبان‌گیری</string>
+    <string name="card_dollar">قیمت دلار</string>
+    <string name="card_battery">وضعیت باتری</string>
+    <string name="card_usage">مصرف اینترنت • امروز</string>
+    <string name="last_update">به‌روزرسانی: %1$s</string>
+    <string name="now_word">هم‌اکنون</string>
+    <string name="min_ago">%1$d دقیقه پیش</string>
+    <string name="st_show">🖼 نمایش ویجت</string>
+    <string name="st_city">📍 موقعیت مکانی</string>
+    <string name="st_notice">🔔 نوار اعلان (کنار ساعت)</string>
+    <string name="st_beep">⏰ بیپ ساعتی</string>
+    <string name="st_azan">🕌 اذان و هشدارها</string>
+    <string name="st_perm">🔑 دسترسی‌ها</string>
+    <string name="st_backup">📁 پشتیبان‌گیری و درباره</string>
+    <string name="detail_close">بستن</string>
+    <string name="forecast_title">پیش‌بینی هوا</string>
+    <string name="forecast_hourly">ساعت‌های آینده</string>
+    <string name="forecast_daily">۷ روز آینده</string>
+    <string name="forecast_loading">در حال دریافت…</string>
+    <string name="forecast_failed">پیش‌بینی دریافت نشد. اینترنت و شهر را بررسی کنید.</string>
+    <string name="rate_dialog_title">تغییرات قیمت دلار</string>
+    <string name="rate_dialog_note">بر اساس پست‌های اخیر کانال منبع نرخ (از قدیمی تا جدید)</string>
+    <string name="rate_none">داده‌ای برای نمودار نیست. اینترنت را بررسی کنید.</string>
+    <string name="prices_title">قیمت ارز و طلا</string>
+    <string name="prices_updated">آخرین بروزرسانی: %1$s</string>
+    <string name="prices_gold">طلا</string>
+    <string name="prices_currency">ارز</string>
+    <string name="prices_coin">سکه</string>
+    <string name="prices_none">قیمتی پیدا نشد. اینترنت را بررسی کنید.</string>
+    <string name="prices_chart_button">نمودار دلار</string>
+    <string name="week_title">مصرف ۷ روز اخیر</string>
+    <string name="week_total">جمع</string>
+    <string name="week_grant">اجازه‌ی دسترسی به مصرف</string>
+    <string name="calendar_title">تقویم شمسی</string>
+    <string name="cal_prev">ماه قبل</string>
+    <string name="cal_next">ماه بعد</string>
+    <string name="cal_today">امروز</string>
+    <string name="cal_month_occasions">مناسبت‌های این ماه</string>
+    <string name="cal_none">برای این ماه مناسبتی ثبت نشده است.</string>
+    <string name="update_note_new">⬆ نسخه‌ی تازه‌ی %1$s آمده است (نسخه‌ی شما %2$s). دکمه‌ی «به‌روزرسانی» را بزنید تا تغییرات را ببینید و نصب کنید.</string>
+    <string name="update_note_ok">✓ نسخه‌ی شما (%1$s) آخرین نسخه است.</string>
+    <string name="update_note_failed">نسخه‌ی تازه بررسی نشد. اینترنت را بررسی کنید (اگر گیت‌هاب بسته است، فیلترشکن را روشن کنید).</string>
+    <string name="update_note_checking">در حال بررسی نسخه‌ی تازه…</string>
+    <string name="update_button_new">⬆ به‌روزرسانی</string>
+    <string name="cal_legend">عدد کوچک سمت چپ: میلادی • سمت راست: قمری (ممکن است یک روز با اعلام رسمی ایران فرق کند)</string>
+    <string name="cal_lunar">قمری</string>
+    <string-array name="hijri_shift_names">
+        <item>۲ روز عقب‌تر</item>
+        <item>۱ روز عقب‌تر</item>
+        <item>بدون تعدیل</item>
+        <item>۱ روز جلوتر</item>
+        <item>۲ روز جلوتر</item>
+    </string-array>
+    <string name="show_gold">نمایش قیمت طلا (گرم ۱۸ تهران)</string>
+    <string name="widget_gold_label">طلا ۱۸</string>
+    <string name="hijri_shift_button">تعدیل تاریخ قمری: %1$s</string>
+    <string name="hijri_shift_title">تعدیل تاریخ قمری</string>
+    <string-array name="icon_style_names">
+        <item>کد کشور بالا، سرعت پایین</item>
+        <item>کشور فقط وقتی ایران نیست (پیش‌فرض)</item>
+        <item>سرعت درشت‌تر (بدون حرف K)</item>
+        <item>متناوب: کد کشور و سرعت هر ۳ ثانیه عوض می‌شوند</item>
+    </string-array>
+    <string name="icon_style_button">نوع نمایش آیکون کنار ساعت: %1$s</string>
+    <string name="icon_style_title">نوع نمایش آیکون کنار ساعت</string>
+</resources>

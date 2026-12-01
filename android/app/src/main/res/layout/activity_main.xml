@@ -1,0 +1,173 @@
+<?xml version="1.0" ?><LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layoutDirection="ltr" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="6dp" android:paddingEnd="6dp" android:paddingTop="4dp">
+  <TextView android:id="@+id/menu_button" android:layout_width="52dp" android:layout_height="52dp" android:gravity="center" android:text="☰" android:textSize="24sp" android:contentDescription="@string/settings_title" android:clickable="true" android:focusable="true"/>
+  <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+    <TextView android:id="@+id/page_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_name" android:textSize="19sp" android:textStyle="bold" android:gravity="start" android:maxLines="1"/>
+    <TextView android:id="@+id/page_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_name" android:textSize="12sp" android:alpha="0.7" android:gravity="end" android:visibility="gone"/>
+  </LinearLayout>
+  <LinearLayout android:id="@+id/update_box" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+    <TextView android:id="@+id/update_age" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:alpha="0.7" android:maxLines="1"/>
+    <Button android:id="@+id/refresh" style="?android:attr/borderlessButtonStyle" android:layout_width="wrap_content" android:layout_height="48dp" android:minWidth="48dp" android:text="⟳" android:textSize="24sp" android:contentDescription="@string/refresh"/>
+  </LinearLayout>
+</LinearLayout><TextView android:id="@+id/occasion_bar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="4dp" android:layout_marginBottom="4dp" android:gravity="center" android:paddingTop="6dp" android:paddingBottom="6dp" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:visibility="gone"/><TextView android:id="@+id/update_banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginBottom="4dp" android:gravity="center" android:paddingTop="8dp" android:paddingBottom="8dp" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" android:background="@drawable/chip_purple" android:visibility="gone"/><ScrollView android:id="@+id/data_page" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="false" android:visibility="visible"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+
+  <LinearLayout android:id="@+id/first_tiles" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card_c0" android:orientation="vertical" android:padding="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layoutDirection="ltr" android:orientation="horizontal">
+      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextClock android:id="@+id/clock_main" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format24Hour="HH:mm" android:format12Hour="HH:mm" android:includeFontPadding="false" android:maxLines="1" android:textSize="46sp" android:textStyle="bold"/>
+        <LinearLayout android:id="@+id/tile_date" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="vertical" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+          <TextView android:id="@+id/date_now" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start" android:maxLines="2" android:textSize="15sp" android:textStyle="bold"/>
+          <TextView android:id="@+id/greg_now" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="start" android:textSize="13sp" android:alpha="0.8"/>
+        </LinearLayout>
+      </LinearLayout>
+      <LinearLayout android:id="@+id/tile_weather" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="end">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+          <TextView android:id="@+id/sun_now" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="30sp"/>
+          <TextView android:id="@+id/weather_now" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:includeFontPadding="false" android:maxLines="1" android:textSize="40sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <TextView android:id="@+id/city_now" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="end" android:maxLines="2" android:textSize="15sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/range_now" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="end" android:textSize="12sp" android:alpha="0.8"/>
+        <TextView android:id="@+id/aqi_now" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold"/>
+      </LinearLayout>
+    </LinearLayout>
+    <FrameLayout android:id="@+id/azan_divider" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="12dp" android:layout_marginBottom="10dp" android:background="@drawable/line_soft"/>
+    <TextView android:id="@+id/azan_now" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="2" android:textSize="15sp" android:textStyle="bold"/>
+  </LinearLayout>
+
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:layoutDirection="ltr" android:orientation="horizontal">
+    <LinearLayout android:id="@+id/card_rate" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="14dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="$" android:textSize="16sp" android:textStyle="bold" android:alpha="0.7"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:text="@string/card_dollar" android:textSize="14sp" android:textStyle="bold"/>
+      </LinearLayout>
+      <TextView android:id="@+id/rate_now" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="end" android:maxLines="1" android:textDirection="ltr" android:textSize="22sp" android:textStyle="bold"/>
+      <TextView android:id="@+id/rate_trend" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="end" android:textDirection="ltr" android:textSize="13sp" android:textStyle="bold" android:visibility="gone"/>
+    </LinearLayout>
+    <FrameLayout android:layout_width="12dp" android:layout_height="1dp"/>
+    <LinearLayout android:id="@+id/card_battery" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="14dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔋" android:textSize="16sp"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:text="@string/card_battery" android:textSize="14sp" android:textStyle="bold"/>
+      </LinearLayout>
+      <TextView android:id="@+id/charge_now" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="end" android:lineSpacingExtra="2dp" android:textSize="13sp"/>
+    </LinearLayout>
+  </LinearLayout>
+
+  <LinearLayout android:id="@+id/ip_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="14dp">
+    <LinearLayout android:id="@+id/ip_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical">
+      <TextView android:id="@+id/flag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="40sp"/>
+      <TextView android:id="@+id/country" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:textSize="17sp" android:textStyle="bold"/>
+      <TextView android:id="@+id/ip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:textSize="14sp"/>
+      <TextView android:id="@+id/detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:textSize="12sp"/>
+    </LinearLayout>
+  </LinearLayout>
+
+  <LinearLayout android:id="@+id/card_usage" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card_c1" android:orientation="vertical" android:padding="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layoutDirection="ltr" android:orientation="horizontal" android:gravity="center_vertical">
+      <TextView android:id="@+id/usage_now" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="2" android:textDirection="ltr" android:textSize="12sp"/>
+      <TextView android:id="@+id/chart_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:text="@string/card_usage" android:textColor="#2E9E6B" android:textSize="15sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <app.myipwidget.UsageChart android:id="@+id/usage_chart" android:layout_width="match_parent" android:layout_height="130dp" android:layout_marginTop="8dp"/>
+    <TextView android:id="@+id/chart_legend" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:textSize="12sp"/>
+  </LinearLayout>
+
+  <LinearLayout android:id="@+id/card_top_apps" android:clickable="true" android:focusable="true" android:foreground="?android:attr/selectableItemBackground" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:text="@string/section_top_apps" android:textColor="#8E54E9" android:textSize="15sp" android:textStyle="bold"/>
+    <LinearLayout android:id="@+id/top_apps" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="vertical"/>
+  </LinearLayout>
+
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card_c2" android:orientation="vertical" android:padding="16dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:text="@string/section_widget" android:textColor="#F08A1C" android:textSize="15sp" android:textStyle="bold"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="end" android:text="@string/widget_help" android:textSize="13sp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal"><Button android:id="@+id/add_widget" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="0dp" android:text="@string/add_widget" android:layout_weight="1.4" android:minHeight="48dp" android:textSize="13sp"/><Button android:id="@+id/check_update_home" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:minHeight="48dp" android:text="@string/update_check" android:textSize="13sp"/></LinearLayout><TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/update_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textSize="12sp" android:visibility="gone"/>
+  </LinearLayout>
+
+</LinearLayout></ScrollView><ScrollView android:id="@+id/settings_page" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:visibility="gone"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+
+        
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/st_show" android:textSize="16sp" android:textStyle="bold" android:textColor="#8E54E9"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/section_show" android:textSize="12sp" android:alpha="0.7"/><Button android:id="@+id/choose_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+            <CheckBox android:id="@+id/check_show_ip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/clock_opt_ip"/><CheckBox android:id="@+id/check_show_clock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/clock_opt_clock"/><Button android:id="@+id/choose_theme" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><Button android:id="@+id/hijri_shift" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+            <CheckBox android:id="@+id/check_weather" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/show_weather"/>
+            <CheckBox android:id="@+id/check_aqi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_aqi"/>
+            <CheckBox android:id="@+id/check_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_date"/>
+            <CheckBox android:id="@+id/check_prayer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_prayer"/>
+            <CheckBox android:id="@+id/check_rate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_rate"/><CheckBox android:id="@+id/check_gold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_gold"/>
+            <CheckBox android:id="@+id/check_usage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_usage"/>
+        </LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/st_city" android:textSize="16sp" android:textStyle="bold" android:textColor="#E0508F"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/city_help" android:textSize="13sp"/>
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+
+                <Button android:id="@+id/choose_city" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/choose_city"/>
+
+                <TextView android:id="@+id/city_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:textSize="15sp"/>
+            </LinearLayout>
+        </LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/st_notice" android:textSize="16sp" android:textStyle="bold" android:textColor="#1BA3B8"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/notice_help" android:textSize="13sp"/>
+            <CheckBox android:id="@+id/check_notice_enabled" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/notice_enabled" android:textStyle="bold"/>
+
+            <TextView android:id="@+id/notice_toggle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/btn_bg" android:padding="12dp" android:textSize="15sp" android:textStyle="bold"/>
+            <LinearLayout android:id="@+id/notice_body" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="visible">
+
+            <Button xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/icon_style" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><CheckBox android:id="@+id/check_speed_notice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/show_speed_notice"/>
+            <CheckBox android:id="@+id/check_flag_notice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_flag_notice"/>
+            <CheckBox android:id="@+id/check_compact" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/compact_notice"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="@string/section_notice_content" android:textSize="14sp" android:textStyle="bold"/>
+            <CheckBox android:id="@+id/check_notice_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_notice_temp"/>
+            <CheckBox android:id="@+id/check_notice_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_notice_date"/>
+            <CheckBox android:id="@+id/check_notice_rate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_notice_rate"/>
+            <CheckBox android:id="@+id/check_notice_usage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_notice_usage"/>
+            <CheckBox android:id="@+id/check_notice_prayer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_notice_prayer"/>
+            <Button android:id="@+id/notice_settings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/notice_settings"/>
+            </LinearLayout>
+        </LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/st_beep" android:textSize="16sp" android:textStyle="bold" android:textColor="#C99A00"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/beep_help" android:textSize="13sp"/>
+            <Button android:id="@+id/choose_beep_sound" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+            <CheckBox android:id="@+id/check_beep_enabled" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/beep_enabled" android:textStyle="bold"/>
+            <LinearLayout android:id="@+id/beep_body" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+                <TextView android:id="@+id/beep_times_toggle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/btn_bg" android:padding="12dp" android:textSize="15sp" android:textStyle="bold"/><LinearLayout android:id="@+id/beep_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone"/>
+            </LinearLayout>
+        </LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/st_azan" android:textSize="16sp" android:textStyle="bold" android:textColor="#E05A3A"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/azan_sound_help" android:textSize="13sp"/>
+            <CheckBox android:id="@+id/check_azan_fajr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/azan_fajr"/>
+            <CheckBox android:id="@+id/check_azan_dhuhr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/azan_dhuhr"/>
+            <CheckBox android:id="@+id/check_azan_maghrib" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/azan_maghrib"/>
+        <TextView android:id="@+id/azan_volume_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/azan_volume" android:textSize="14sp"/><SeekBar android:id="@+id/azan_volume" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:max="100"/><Button android:id="@+id/azan_test" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/azan_test"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/section_alerts" android:textSize="16sp" android:textStyle="bold" android:textColor="#E0508F"/><CheckBox android:id="@+id/check_charge_alert" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/charge_alert_check"/><CheckBox android:id="@+id/check_rain_alert" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rain_alert_check"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/alerts_help" android:textSize="13sp"/></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/st_perm" android:textSize="16sp" android:textStyle="bold" android:textColor="#3D6FE0"/>
+            <Button android:id="@+id/grant_usage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/grant_usage"/>
+            <Button android:id="@+id/battery" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/battery_button"/>
+        </LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card_bg" android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/st_backup" android:textSize="16sp" android:textStyle="bold" android:textColor="#C99A00"/>
+            
+            
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal"><Button android:id="@+id/backup_save" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/backup_save" android:layout_weight="1" android:layout_marginEnd="4dp" android:minHeight="48dp" android:textSize="13sp" android:textAllCaps="false"/><Button android:id="@+id/backup_load" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/backup_load" android:layout_weight="1" android:layout_marginStart="4dp" android:minHeight="48dp" android:textSize="13sp" android:textAllCaps="false"/></LinearLayout><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal"><Button android:id="@+id/check_update" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/update_check" android:layout_weight="1" android:layout_marginEnd="4dp" android:minHeight="48dp" android:textSize="13sp" android:textAllCaps="false"/><Button android:id="@+id/about" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/about" android:layout_weight="1" android:layout_marginStart="4dp" android:minHeight="48dp" android:textSize="13sp" android:textAllCaps="false"/></LinearLayout><Button android:id="@+id/choose_language" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:textSize="13sp" android:textAllCaps="false" android:layout_marginTop="8dp"/><TextView android:id="@+id/hint" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/hint" android:textSize="13sp"/></LinearLayout></LinearLayout></ScrollView></LinearLayout>

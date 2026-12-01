@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mostafa MultiWidget</string>
+    <string name="widget_description">Shows your public IP address and country</string>
+    <string name="checking">Checking...</string>
+    <string name="no_internet">No Internet</string>
+    <string name="unknown_location">Unknown location</string>
+    <string name="refresh">Refresh now</string>
+    <string name="copied">IP address copied</string>
+    <string name="hint">Tap the IP address to copy it.\nTo add the widget: long-press an empty spot on your home screen, choose Widgets, then Mostafa MultiWidget.\nTap the widget to refresh it.</string>
+    <string name="widget_settings">Widget settings</string>
+    <string name="show_weather">Show the temperature</string>
+    <string name="show_usage">Show today\'s data usage</string>
+    <string name="choose_city">Choose city</string>
+    <string name="no_city">No city chosen</string>
+    <string name="city_hint">City name (Persian or English)</string>
+    <string name="search">Search</string>
+    <string name="remove_city">Back to Karaj</string>
+    <string name="searching">Searching...</string>
+    <string name="no_city_found">No city found. Try another spelling.</string>
+    <string name="search_failed">Could not search. Check the internet connection.</string>
+    <string name="pick_city">Pick your city</string>
+    <string name="grant_usage">Allow usage access (needed for data usage)</string>
+    <string name="usage_today">Today: %1$s</string>
+    <string name="usage_no_access">Data usage needs \"usage access\" - tap the button below and allow Mostafa MultiWidget.</string>
+    <string name="notice_channel">Live speed and flag</string>
+    <string name="today_short">Today</string>
+    <string name="show_speed_notice">Live speed (the number beside the clock)</string>
+    <string name="show_flag_notice">Show the country in the notification bar (as letters)</string>
+    <string name="notice_denied">Notifications are not allowed, so nothing can be shown. Allow them in the phone settings.</string>
+    <string name="show_date">Show today\'s date</string>
+    <string name="about">About me and source code</string>
+    <string name="source_code">Source code</string>
+    <string name="about_text">Mostafa MultiWidget %1$s\n\nMade by Mostafa Mandegari.\nSource code:\n%2$s</string>
+    <string name="section_widget">Home-screen widget</string>
+    <string name="section_notice">Notification bar (next to the clock)</string>
+    <string name="section_about">About</string>
+    <string name="add_widget">Add the widget to the home screen</string>
+    <string name="widget_help">One tap, then confirm on the question the phone shows. You can resize the widget by long-pressing it.</string>
+    <string name="pin_unsupported">This phone cannot add it from here. Long-press the home screen, choose Widgets, then Mostafa MultiWidget.</string>
+    <string name="notice_help">Shows the live speed (and the country letters) as small icons beside the clock. The phone always lists such an icon in the pull-down panel too; use the last button to set it to silent or minimized there.</string>
+    <string name="compact_notice">Compact: keep the panel entry as short as possible</string>
+    <string name="notice_settings">Phone settings for this notification</string>
+    <string name="label_wifi">Wi-Fi</string>
+    <string name="label_sim">SIM</string>
+    <string name="show_rate">Show the dollar rate</string>
+    <string name="rate_line">Dollar: %1$s</string>
+    <string name="battery_title">Keep it updating</string>
+    <string name="battery_message">To change the flag the moment your connection or VPN changes, the phone must not put this app to sleep. On the next screen choose Allow.</string>
+    <string name="battery_allow">Continue</string>
+    <string name="battery_later">Not now</string>
+    <string name="battery_button">Allow running without battery limits</string>
+    <string name="widget_rate_label">نرخ دلار</string>
+    <string name="widget_wifi_label" translatable="false">Wi-Fi</string>
+    <string name="widget_sim_label" translatable="false">SIM</string>
+    <string name="widget_azan_prefix">تا اذان %1$s</string>
+    <string name="azan_fajr">صبح</string>
+    <string name="azan_dhuhr">ظهر</string>
+    <string name="azan_maghrib">مغرب</string>
+    <string name="notice_azan">اذان %1$s %2$s (%3$s مانده)</string>
+    <string name="show_aqi">Show the air quality (AQI)</string>
+    <string name="show_prayer">Show the time left to the next prayer call (Shia times, uses the chosen city)</string>
+    <string name="show_notice_temp">Temperature</string>
+    <string name="show_notice_rate">Dollar rate</string>
+    <string name="show_notice_usage">Today\'s data usage</string>
+    <string name="show_notice_prayer">Time left to the next prayer call</string>
+    <string name="section_show">What to show</string>
+    <string name="section_city">City</string>
+    <string name="city_help">Used for the temperature, the air quality and the prayer times.</string>
+    <string name="section_notice_content">What the notification text holds</string>
+    <string name="section_permissions">Permissions</string>
+    <string name="no_city_for_azan">Choose a city to see the prayer times.</string>
+    <string name="widget_azan_full">🕌 مانده تا اذان %1$s</string>
+    <string name="layout_title">Widget layout</string>
+    <string name="layout_button">Widget layout: %1$s</string>
+    <string-array name="layout_names">
+        <item>طرح اصلی</item>
+        <item>طرح اول</item>
+        <item>طرح دوم</item>
+        <item>طرح سوم</item>
+        <item>طرح چهارم</item>
+    </string-array>
+    <string name="theme_title">Widget background</string>
+    <string name="theme_button">Background: %1$s</string>
+    <string-array name="theme_names">
+        <item>Automatic (follows the phone)</item>
+        <item>Dark</item>
+        <item>Light</item>
+        <item>Glass</item>
+        <item>Night blue</item>
+        <item>Forest green</item>
+    </string-array>
+    <string name="azan_word">اذان</string>
+    <string name="azan_left">مانده</string>
+    <string name="notice_enabled">Show in the notification bar</string>
+    <string name="section_beep">Beep hourly</string>
+    <string name="beep_help">Set up to 5 times. On the days you tick, the phone beeps at that time.</string>
+    <string name="beep_slot">Beep %1$d</string>
+    <string name="notice_toggle_open">Choose what to show ▴</string>
+    <string name="notice_toggle_closed">Choose what to show ▾</string>
+    <string name="language_title">Language</string>
+    <string name="language_button">Language: %1$s</string>
+    <string-array name="day_short">
+        <item>Sat</item>
+        <item>Sun</item>
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+    </string-array>
+    <string name="beep_sound_title">Beep sound</string>
+    <string name="beep_sound_button">Sound: %1$s</string>
+    <string-array name="beep_sound_names">
+        <item>Crystal</item>
+        <item>Raindrop</item>
+        <item>Soft chime</item>
+        <item>Soft bell</item>
+        <item>Twinkle</item>
+        <item>Gentle pair</item>
+        <item>Music box</item>
+        <item>Dew</item>
+        <item>Feather</item>
+        <item>Sparkle</item>
+        <item>Harp pluck</item>
+        <item>Breeze</item>
+        <item>Pearl</item>
+        <item>Lotus</item>
+        <item>Dawn</item>
+        <item>Zephyr</item>
+        <item>Bubble</item>
+        <item>Silk</item>
+        <item>Moonlight</item>
+        <item>Snowflake</item>
+    </string-array>
+    <string name="use_gps">Current location (GPS)</string>
+    <string name="gps_waiting">Finding your position…</string>
+    <string name="gps_off">Turn on the phone\'s location (GPS) first.</string>
+    <string name="gps_failed">The position could not be found. Try outdoors or search by name.</string>
+    <string name="gps_denied">Without the location permission the city cannot be found from GPS.</string>
+    <string name="my_location">My location</string>
+    <string name="beep_enabled">Beep on</string>
+    <string name="section_azan_sound">Prayer call sound</string>
+    <string name="azan_sound_help">At the prayer time the phone plays a short \"Allahu Akbar\" recording. Tick the calls you want.</string>
+    <string name="section_chart">Data used in the last 7 days</string>
+    <string name="chart_legend">Wi-Fi blue, SIM pink - total %1$s</string>
+    <string name="settings_title">Settings</string>
+    <string name="beep_times_open">Beep times ▴</string>
+    <string name="beep_times_closed">Beep times ▾</string>
+    <string name="sound_from_phone">Choose from the phone…</string>
+    <string name="sound_custom">From the phone: %1$s</string>
+    <string name="clock_title">Shown in the widget</string>
+    <string name="clock_button">IP line: %1$s</string>
+    <string name="clock_ip">IP address and flag</string>
+    <string name="clock_clock">Clock</string>
+    <string name="city_first_title">Which city are you in?</string>
+    <string name="city_first_message">The temperature, the air quality and the prayer times come from your city. It is Karaj for now; you can choose another city here or later in the settings.</string>
+    <string name="city_first_keep">Keep Karaj</string>
+    <string name="show_notice_date">Date</string>
+    <string name="launcher_name" translatable="false">MultiWidget</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_failed">Could not check. Check the internet (turn on the VPN if GitHub is blocked).</string>
+    <string name="update_title">Update available</string>
+    <string name="update_found">Version %1$s is out (you have %2$s).</string>
+    <string name="update_open">Open download page</string>
+    <string name="update_later">Later</string>
+    <string name="update_none">You have the latest version (%1$s).</string>
+    <string name="first_usage_title">Allow data-usage access</string>
+    <string name="first_usage_message">To show how much data you use, the phone needs your permission. On the next page choose Mostafa MultiWidget and turn the switch on, then come back.</string>
+    <string name="first_usage_allow">Allow</string>
+    <string name="charge_on">⚡ Charging (%1$s) · battery %2$d%%</string>
+    <string name="charge_power">Power: %1$s W</string>
+    <string name="charge_current">Current: %1$d mA</string>
+    <string name="charge_unknown">The phone does not tell the charging current</string>
+    <string name="charge_voltage">Voltage: %1$s V</string>
+    <string name="charge_left">Time to full: %1$d h %2$d min</string>
+    <string name="charge_left_min">Time to full: %1$d min</string>
+    <string name="charge_left_hours">Time to full: %1$d h</string>
+    <string name="charge_full">🔋 Fully charged · %1$d%%</string>
+    <string name="charge_off">🔋 Not charging · battery %1$d%%</string>
+    <string name="charge_temp">Battery temperature: %1$s °C</string>
+    <string name="charge_cable">charger</string>
+    <string name="charge_usb">USB</string>
+    <string name="charge_wireless">wireless</string>
+    <string name="clock_opt_ip">Show the flag and IP address</string>
+    <string name="clock_opt_clock">Show the clock instead</string>
+    <string name="update_changes">What\'s new:</string>
+    <string name="update_install">Download and install</string>
+    <string name="update_downloading">Downloading… %1$d%%</string>
+    <string name="update_allow_install">Allow this app to install apps on the next page, then tap the update button again.</string>
+    <string name="update_download_failed">The download did not finish. Check the internet (turn on the VPN if GitHub is blocked).</string>
+    <string name="update_install_failed">The installation did not finish. If the old version was signed with another key, back up, uninstall it and install again.</string>
+    <string name="update_banner">A new version %1$s is out. Tap to see.</string>
+    <string name="city_default_tehran">The default city is Tehran. You can pick your own city in the settings.</string>
+    <string name="alert_channel">Alerts</string>
+    <string name="alert_charge_title">Battery full</string>
+    <string name="alert_charge_text">The battery is full. Unplug the charger.</string>
+    <string name="alert_rain_title">Rain is coming</string>
+    <string name="alert_rain_text">Rain in about %1$d hours.</string>
+    <string name="alert_snow_title">Snow is coming</string>
+    <string name="alert_snow_text">Snow in about %1$d hours.</string>
+    <string name="section_alerts">Alerts</string>
+    <string name="charge_alert_check">Battery-full alert (text and voice)</string>
+    <string name="rain_alert_check">Rain or snow alert for the next hours</string>
+    <string name="alerts_help">Alerts are written and spoken in the app language. They work while the speed notification is on.</string>
+    <string name="section_top_apps">Apps using the most data today</string>
+    <string name="top_apps_system">System</string>
+    <string name="top_apps_none">No data. Give the usage access in the settings.</string>
+    <string name="section_tools">Tools</string>
+    <string name="azan_test">Test the prayer-call sound</string>
+    <string name="azan_test_failed">The sound could not be played.</string>
+    <string name="backup_save">Save a backup of the settings</string>
+    <string name="backup_load">Restore the settings from a backup</string>
+    <string name="backup_saved">Backup saved.</string>
+    <string name="backup_loaded">Settings restored.</string>
+    <string name="backup_bad">This file is not a backup.</string>
+    <string name="azan_volume">Loudness of the "Allahu Akbar"</string>
+    <string name="section_backup">Backup</string>
+    <string name="card_dollar">Dollar rate</string>
+    <string name="card_battery">Battery</string>
+    <string name="card_usage">Internet use • today</string>
+    <string name="last_update">Updated: %1$s</string>
+    <string name="now_word">just now</string>
+    <string name="min_ago">%1$d min ago</string>
+    <string name="st_show">🖼 Widget</string>
+    <string name="st_city">📍 Location</string>
+    <string name="st_notice">🔔 Notification bar (beside the clock)</string>
+    <string name="st_beep">⏰ Hourly beep</string>
+    <string name="st_azan">🕌 Prayer call and alerts</string>
+    <string name="st_perm">🔑 Permissions</string>
+    <string name="st_backup">📁 Backup and about</string>
+    <string name="detail_close">Close</string>
+    <string name="forecast_title">Weather forecast</string>
+    <string name="forecast_hourly">Next hours</string>
+    <string name="forecast_daily">Next 7 days</string>
+    <string name="forecast_loading">Loading…</string>
+    <string name="forecast_failed">The forecast could not be loaded. Check the internet and the city.</string>
+    <string name="rate_dialog_title">Dollar rate changes</string>
+    <string name="rate_dialog_note">From the latest posts of the rate channel (oldest to newest)</string>
+    <string name="rate_none">No data for the chart. Check the internet.</string>
+    <string name="prices_title">Currency and gold prices</string>
+    <string name="prices_updated">Last update: %1$s</string>
+    <string name="prices_gold">Gold</string>
+    <string name="prices_currency">Currency</string>
+    <string name="prices_coin">Coins</string>
+    <string name="prices_none">No prices found. Check the internet.</string>
+    <string name="prices_chart_button">Dollar chart</string>
+    <string name="week_title">Data use, last 7 days</string>
+    <string name="week_total">Total</string>
+    <string name="week_grant">Allow usage access</string>
+    <string name="calendar_title">Persian calendar</string>
+    <string name="cal_prev">Previous</string>
+    <string name="cal_next">Next</string>
+    <string name="cal_today">Today</string>
+    <string name="cal_month_occasions">Occasions this month</string>
+    <string name="cal_none">No occasions recorded for this month.</string>
+    <string name="update_note_new">⬆ Version %1$s is out (you have %2$s). Tap Update to see the changes and install it.</string>
+    <string name="update_note_ok">✓ You have the latest version (%1$s).</string>
+    <string name="update_note_failed">Could not check for a new version. Check the internet.</string>
+    <string name="update_note_checking">Checking for a new version…</string>
+    <string name="update_button_new">⬆ Update</string>
+    <string name="cal_legend">Small number on the left: Gregorian • on the right: lunar (may differ by a day from the official Iranian announcement)</string>
+    <string name="cal_lunar">lunar</string>
+    <string-array name="hijri_shift_names">
+        <item>2 days back</item>
+        <item>1 day back</item>
+        <item>No change</item>
+        <item>1 day forward</item>
+        <item>2 days forward</item>
+    </string-array>
+    <string name="show_gold">Show the gold price (18k gram, Tehran)</string>
+    <string name="widget_gold_label">Gold 18</string>
+    <string name="hijri_shift_button">Lunar date shift: %1$s</string>
+    <string name="hijri_shift_title">Lunar date shift</string>
+    <string-array name="icon_style_names">
+        <item>Country code above, speed below</item>
+        <item>Country only when not in Iran (default)</item>
+        <item>Bigger speed (no K letter)</item>
+        <item>Alternating: the code and the speed swap every 3 seconds</item>
+    </string-array>
+    <string name="icon_style_button">Icon beside the clock: %1$s</string>
+    <string name="icon_style_title">Icon beside the clock</string>
+</resources>
