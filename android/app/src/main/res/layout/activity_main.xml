@@ -133,7 +133,7 @@
             <TextView android:id="@+id/notice_toggle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/btn_bg" android:padding="12dp" android:textSize="15sp" android:textStyle="bold"/>
             <LinearLayout android:id="@+id/notice_body" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="visible">
 
-            <CheckBox android:id="@+id/check_speed_notice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/show_speed_notice"/>
+            <Button xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/icon_style" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"/><CheckBox android:id="@+id/check_speed_notice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/show_speed_notice"/>
             <CheckBox android:id="@+id/check_flag_notice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/show_flag_notice"/>
             <CheckBox android:id="@+id/check_compact" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/compact_notice"/>
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="@string/section_notice_content" android:textSize="14sp" android:textStyle="bold"/>

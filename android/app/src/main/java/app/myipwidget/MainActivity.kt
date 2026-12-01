@@ -177,6 +177,10 @@ class MainActivity : Activity() {
             text = getString(R.string.theme_button, themeName(Prefs.theme(this@MainActivity)))
             setOnClickListener { askTheme(this) }
         }
+        findViewById<Button>(R.id.icon_style).apply {
+            text = getString(R.string.icon_style_button, iconStyleName(Prefs.iconStyle(this@MainActivity)))
+            setOnClickListener { askIconStyle(this) }
+        }
         findViewById<Button>(R.id.hijri_shift).apply {
             text = getString(R.string.hijri_shift_button, hijriShiftName(Prefs.hijriShift(this@MainActivity)))
             setOnClickListener { askHijriShift(this) }
@@ -495,6 +499,22 @@ class MainActivity : Activity() {
     }
 
     private fun themeName(index: Int): String = resources.getStringArray(R.array.theme_names)[index]
+
+    private fun iconStyleName(index: Int): String = resources.getStringArray(R.array.icon_style_names)[index]
+
+    /** How the icon next to the clock looks (the country code and the speed). */
+    private fun askIconStyle(button: Button) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.icon_style_title)
+            .setSingleChoiceItems(resources.getStringArray(R.array.icon_style_names), Prefs.iconStyle(this)) { dialog, which ->
+                Prefs.setIconStyle(this, which)
+                button.text = getString(R.string.icon_style_button, iconStyleName(which))
+                SpeedService.sync(this)
+                dialog.dismiss()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
 
     private fun hijriShiftName(shift: Int): String = resources.getStringArray(R.array.hijri_shift_names)[shift + 2]
 

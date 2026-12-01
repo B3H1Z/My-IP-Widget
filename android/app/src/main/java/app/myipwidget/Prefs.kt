@@ -25,6 +25,13 @@ object Prefs {
         prefs(context).edit().putBoolean("show_rate", value).apply()
     }
 
+    /** How the status-bar icon looks: 0 stacked (current), 1 country only abroad, 2 bigger speed, 3 boxed code, 4 Android 16 chip. */
+    fun iconStyle(context: Context): Int = prefs(context).getInt("icon_style", 0).coerceIn(0, 4)
+
+    fun setIconStyle(context: Context, value: Int) {
+        prefs(context).edit().putInt("icon_style", value.coerceIn(0, 4)).apply()
+    }
+
     fun showGold(context: Context) = prefs(context).getBoolean("show_gold", true)
 
     fun setShowGold(context: Context, value: Boolean) {
