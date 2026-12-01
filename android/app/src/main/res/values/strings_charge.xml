@@ -1,0 +1,8 @@
+<resources>
+    <string name="charge_history_title">Charging history</string>
+    <string name="charge_history_empty">No charging sessions have been recorded yet. New sessions will appear here.</string>
+    <string name="charge_history_levels">Connected at %1$d%% · disconnected at %2$d%% · charged %3$d%%</string>
+    <string name="charge_history_ongoing">Charging · started at %1$d%% · now %2$d%%</string>
+    <string name="charge_history_started">Started: %1$s · still charging</string>
+    <string name="charge_history_time">Connected: %1$s\nDisconnected: %2$s</string>
+</resources>

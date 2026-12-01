@@ -1,0 +1,8 @@
+<resources>
+    <string name="charge_history_title">تاریخچهٔ شارژ</string>
+    <string name="charge_history_empty">هنوز شارژی ثبت نشده است. از این به بعد، دفعات شارژ اینجا نمایش داده می‌شود.</string>
+    <string name="charge_history_levels">اتصال: %1$d٪ · جداسازی: %2$d٪ · شارژشده: %3$d٪</string>
+    <string name="charge_history_ongoing">در حال شارژ · شروع از %1$d٪ · اکنون %2$d٪</string>
+    <string name="charge_history_started">شروع: %1$s · هنوز متصل است</string>
+    <string name="charge_history_time">اتصال: %1$s\nجداسازی: %2$s</string>
+</resources>
