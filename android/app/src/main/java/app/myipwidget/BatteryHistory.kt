@@ -16,6 +16,7 @@ import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.Executors
 
 /** Stores completed charging sessions locally and keeps the current session across process restarts. */
 object BatteryHistory {
@@ -33,65 +34,81 @@ object BatteryHistory {
     private const val SESSIONS = "sessions"
     private const val MAX_SESSIONS = 100
 
+    // Keep events ordered even if Android delivers plug/unplug broadcasts back-to-back.
+    private val receiverExecutor = Executors.newSingleThreadExecutor()
+
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    private fun currentLevel(context: Context): Int? {
+    /** Read a real percentage only when Android provides a valid level and scale. */
+    fun currentLevel(context: Context): Int? {
         val battery = context.registerReceiver(null, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED)) ?: return null
         val level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
-        val scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1)
-        return if (level >= 0) (level * 100 / scale).coerceIn(0, 100) else null
+        val scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
+        if (level < 0 || scale <= 0 || level > scale) return null
+        return (level * 100 / scale).coerceIn(0, 100)
     }
 
     /** Seed an in-progress session on first launch, and recover one after Android recreates the process. */
     fun syncCurrentState(context: Context) {
         val battery = context.registerReceiver(null, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED)) ?: return
+        val level = currentLevel(context) ?: return
         val plugged = battery.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
-        val status = battery.getIntExtra(BatteryManager.EXTRA_STATUS, -1)
-        if (plugged && (status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL)) {
-            startIfNeeded(context, currentLevel(context) ?: return)
-        } else if (prefs(context).contains(OPEN_SESSION)) {
-            finish(context, currentLevel(context) ?: 0)
+        if (plugged) {
+            startIfNeeded(context, level, System.currentTimeMillis())
+        } else {
+            finish(context, level, System.currentTimeMillis())
         }
     }
 
-    fun onPowerConnected(context: Context) {
-        val level = currentLevel(context) ?: return
-        startIfNeeded(context, level)
-    }
-
-    fun onPowerDisconnected(context: Context) {
-        val level = currentLevel(context) ?: 0
-        finish(context, level)
+    /** Called after the receiver has captured the system's power transition and battery level. */
+    fun enqueuePowerEvent(context: Context, connected: Boolean, level: Int?, eventTime: Long = System.currentTimeMillis()) {
+        val app = context.applicationContext
+        receiverExecutor.execute {
+            if (connected) {
+                if (level != null) startIfNeeded(app, level, eventTime)
+            } else if (level != null) {
+                finish(app, level, eventTime)
+            }
+        }
     }
 
     @Synchronized
-    private fun startIfNeeded(context: Context, level: Int) {
+    private fun startIfNeeded(context: Context, level: Int, startedAt: Long) {
+        if (level !in 0..100 || startedAt <= 0L) return
         val p = prefs(context)
         if (p.contains(OPEN_SESSION)) return
-        p.edit().putString(OPEN_SESSION, JSONObject()
-            .put("startedAt", System.currentTimeMillis())
-            .put("startLevel", level.coerceIn(0, 100)).toString()).apply()
+        val open = JSONObject()
+            .put("startedAt", startedAt)
+            .put("startLevel", level)
+        // commit() is intentional: a manifest receiver may be killed immediately after it returns.
+        p.edit().putString(OPEN_SESSION, open.toString()).commit()
     }
 
     @Synchronized
-    private fun finish(context: Context, level: Int) {
+    private fun finish(context: Context, level: Int, endedAt: Long) {
+        if (level !in 0..100 || endedAt <= 0L) return
         val p = prefs(context)
-        val json = p.getString(OPEN_SESSION, null) ?: return
+        val rawOpen = p.getString(OPEN_SESSION, null) ?: return
         try {
-            val open = JSONObject(json)
-            val session = Session(
-                open.getLong("startedAt"),
-                open.getInt("startLevel").coerceIn(0, 100),
-                System.currentTimeMillis(),
-                level.coerceIn(0, 100),
-            )
+            val open = JSONObject(rawOpen)
+            val startedAt = open.getLong("startedAt")
+            val startLevel = open.getInt("startLevel")
+            // Reject malformed, duplicate, or zero-duration events instead of persisting a partial record.
+            if (startedAt <= 0L || startLevel !in 0..100 || endedAt <= startedAt) return
+
             val all = readCompleted(p.getString(SESSIONS, null)).toMutableList()
-            all.add(session)
+            if (all.any { it.startedAt == startedAt }) {
+                p.edit().remove(OPEN_SESSION).commit()
+                return
+            }
+            all.add(Session(startedAt, startLevel, endedAt, level))
             val encoded = JSONArray()
-            all.takeLast(MAX_SESSIONS).forEach { encoded.put(it.toJson()) }
-            p.edit().remove(OPEN_SESSION).putString(SESSIONS, encoded.toString()).apply()
+            all.sortedBy { it.startedAt }.takeLast(MAX_SESSIONS).forEach { encoded.put(it.toJson()) }
+            // Update the history and clear the open marker atomically. If disk write fails, keep the open session.
+            p.edit().putString(SESSIONS, encoded.toString()).remove(OPEN_SESSION).commit()
         } catch (_: Exception) {
-            p.edit().remove(OPEN_SESSION).apply()
+            // Remove an unreadable marker; never turn it into a fabricated 0%-to-0% session.
+            p.edit().remove(OPEN_SESSION).commit()
         }
     }
 
@@ -101,10 +118,12 @@ object BatteryHistory {
         val open = try {
             p.getString(OPEN_SESSION, null)?.let {
                 val obj = JSONObject(it)
-                Session(obj.getLong("startedAt"), obj.getInt("startLevel").coerceIn(0, 100), null, null)
+                val startedAt = obj.getLong("startedAt")
+                val startLevel = obj.getInt("startLevel")
+                if (startedAt > 0L && startLevel in 0..100) Session(startedAt, startLevel, null, null) else null
             }
         } catch (_: Exception) { null }
-        return (completed + listOfNotNull(open)).sortedByDescending { it.startedAt }
+        return (completed + listOfNotNull(open)).distinctBy { it.startedAt }.sortedByDescending { it.startedAt }
     }
 
     private fun readCompleted(raw: String?): List<Session> {
@@ -114,9 +133,14 @@ object BatteryHistory {
             (0 until array.length()).mapNotNull { index ->
                 try {
                     val obj = array.getJSONObject(index)
-                    Session(obj.getLong("startedAt"), obj.getInt("startLevel").coerceIn(0, 100), obj.getLong("endedAt"), obj.getInt("endLevel").coerceIn(0, 100))
+                    val startedAt = obj.getLong("startedAt")
+                    val startLevel = obj.getInt("startLevel")
+                    val endedAt = obj.getLong("endedAt")
+                    val endLevel = obj.getInt("endLevel")
+                    if (startedAt <= 0L || endedAt <= startedAt || startLevel !in 0..100 || endLevel !in 0..100) null
+                    else Session(startedAt, startLevel, endedAt, endLevel)
                 } catch (_: Exception) { null }
-            }
+            }.distinctBy { it.startedAt }
         } catch (_: Exception) { emptyList() }
     }
 
@@ -130,10 +154,13 @@ object BatteryHistory {
 /** Receives system plug/unplug events even when the main screen is not open. */
 class BatteryHistoryReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        when (intent.action) {
-            Intent.ACTION_POWER_CONNECTED -> BatteryHistory.onPowerConnected(context)
-            Intent.ACTION_POWER_DISCONNECTED -> BatteryHistory.onPowerDisconnected(context)
+        val connected = when (intent.action) {
+            Intent.ACTION_POWER_CONNECTED -> true
+            Intent.ACTION_POWER_DISCONNECTED -> false
+            else -> return
         }
+        // Capture the level and event time before handing work off; do not assume power broadcasts contain extras.
+        BatteryHistory.enqueuePowerEvent(context, connected, BatteryHistory.currentLevel(context), System.currentTimeMillis())
     }
 }
 
@@ -146,6 +173,8 @@ object BatteryHistoryDialog {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(activity, 20), dp(activity, 8), dp(activity, 20), dp(activity, 4))
         }
+        // Reconcile any transition missed while the process was stopped before reading the durable history.
+        BatteryHistory.syncCurrentState(activity)
         val entries = BatteryHistory.sessions(activity)
         if (entries.isEmpty()) {
             body.addView(TextView(activity).apply {
@@ -159,7 +188,7 @@ object BatteryHistoryDialog {
                 val endLevel = session.endLevel
                 val amount = if (endLevel == null) null else endLevel - session.startLevel
                 val details = if (session.isOngoing) {
-                    activity.getString(R.string.charge_history_ongoing, session.startLevel, endLevelNow(activity))
+                    activity.getString(R.string.charge_history_ongoing, session.startLevel, BatteryHistory.currentLevel(activity) ?: session.startLevel)
                 } else {
                     activity.getString(R.string.charge_history_levels, session.startLevel, endLevel, amount ?: 0)
                 }
@@ -194,12 +223,5 @@ object BatteryHistoryDialog {
             .setView(ScrollView(activity).apply { addView(body) })
             .setPositiveButton(R.string.detail_close, null)
             .show()
-    }
-
-    private fun endLevelNow(context: Context): Int {
-        val battery = context.registerReceiver(null, android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED)) ?: return 0
-        val level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, 0)
-        val scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, 100).coerceAtLeast(1)
-        return (level * 100 / scale).coerceIn(0, 100)
     }
 }
